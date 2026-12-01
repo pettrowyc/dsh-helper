@@ -30,7 +30,7 @@
 
 ## 1. Summary
 
-DSH Daily Life is a [DSH](https://github.com/deepseek-ai/deepseek-harness) **bundle** that lets a user complete everyday transactions in conversation: ordering food, hailing a ride, and booking a ticket. The model gets a small set of audited tools; the plugin owns pricing, policy, approvals, durable order state, and provider integration.
+DSH Daily Life is a [DSH](https://github.com/deepseek-ai/deepseek-harness) **bundle** that lets a user complete everyday transactions in conversation: ordering food, hailing a ride, and booking a ticket. The model gets a small set of audited tools; the plugin owns quote validation, policy, approvals, durable order state, and provider integration.
 
 The central design choice is **prepare, confirm, then execute in two phases**. A `*_prepare` tool turns an intent into an exact, priced draft. A single `daily_commit` tool re-validates the quote, asks the human through DSH's approval seam, and only then talks to the provider. This keeps an ambiguous model turn from becoming an unintended purchase.
 
