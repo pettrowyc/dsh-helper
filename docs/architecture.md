@@ -532,7 +532,7 @@ Rules:
 - Request the smallest scope set; record granted scopes and expiry.
 - On `auth_required`, the tool returns a link/next step; other domains and read-only paths keep working.
 - Unlinking revokes the token where the provider supports it and deletes local metadata; it never leaves an orphaned refresh token.
-- Addresses and passenger identities are enrolled deliberately through settings or a verified import, not scraped from chat history. Identity numbers are never displayed back in full.
+- Addresses and passenger identities are enrolled through settings, a verified import, or an explicit save action after the user confirms them in chat; they are never silently harvested. Identity numbers are never displayed back in full.
 
 ---
 
