@@ -245,7 +245,7 @@ The repository is a pnpm workspace. The project name and package names are worki
 
 | Package | Role | Why separate |
 |---|---|---|
-| `dsh-daily-life` | Bundle: `dsh.bundle`, `cordis.patch.yml`, config schema, skills, docs | One installable unit users enable |
+| `dsh-daily-life` | Bundle: patch rows, skills, docs, install manifest | One installable unit users enable |
 | `dsh-daily-life-core` | `DailyLifeService`, tools, policy, state machines, monitor, event publishing | Domain logic independent of providers |
 | `dsh-daily-life-connector-kit` | Connector SPI, shared types, error taxonomy, fake connector, contract test suite | Stable contract for third-party adapters |
 | `dsh-daily-life-food` | Food adapter(s); initially one handoff adapter | Independent release and API review |
@@ -339,6 +339,7 @@ Every connector declares its tier per capability. The UI and tool results state 
 | `Draft` | `id`, `domain`, `providerId`, `payload`, `quoteId?`, `status`, `expiresAt`, `quoteHash?`, `createdAt` | Domain-specific payload in a discriminated union |
 | `Quote` | `id`, `draftId`, `total`, `breakdown`, `expiresAt`, `hash`, `providerQuoteRef?` | Immutable; a changed quote means a new quote |
 | `Order` | `id`, `draftId`, `clientOrderId`, `providerOrderId?`, `status`, `total`, `timeline`, `receiptRef?`, `updatedAt` | One order per draft; terminal states are explicit |
+| `Refund` | `id`, `orderId`, `amount`, `reason`, `status`, `providerRef?`, `createdAt` | Post-completion refund is its own audited operation, not an order rollback |
 | `ApprovalRecord` | `id`, `draftId`, `approvalRequestId`, `decision`, `quoteHash`, `at` | Audit pairing with DSH approval events |
 | `AuditEvent` | `id`, `at`, `kind`, `orderId?`, `providerId?`, `summary`, `redactedPayload` | Append-only; no raw PII |
 | `IdempotencyRecord` | `key`, `draftId`, `requestHash`, `result`, `createdAt` | Write-ahead before commit |
@@ -389,7 +390,7 @@ Rules:
 - An L1 handoff that is never completed expires; it does not stay "active" forever.
 - `daily_commit` never accepts a payload, only a `draftId` plus an expected total.
 - Every transition is persisted before the next external call; `unknown` is a first-class state, not an exception.
-- Terminal states are final. A refund is a new audited operation, not a state rollback.
+- Terminal states are final. A post-delivery refund creates a `Refund` record and leaves the order `completed`; it never reopens the order. Pre-completion cancellation uses the `refund_pending` path.
 
 ### 7.3 Domain payloads
 
@@ -454,36 +455,61 @@ export interface ConnectorContext {
   readonly now: () => Date
 }
 
+export interface ResolvedAddress {
+  readonly label: string
+  readonly text: string
+  readonly contactName: string
+  readonly phone: string
+  readonly lat?: number
+  readonly lng?: number
+}
+
+export interface ResolvedPassenger {
+  readonly label: string
+  readonly fullName: string
+  readonly identityType: string
+  readonly identityNumber: string
+}
+
+export interface ResolvedDraft {
+  readonly payload: DraftPayload
+  readonly addresses: Readonly<Record<string, ResolvedAddress>>
+  readonly passengers: Readonly<Record<string, ResolvedPassenger>>
+}
+
 export interface Connector {
   readonly id: string
   readonly domain: Domain
   readonly capabilities: Capabilities
   search?(query: SearchQuery, ctx: ConnectorContext): Promise<Offer[]>
-  quote(draft: DraftPayload, ctx: ConnectorContext): Promise<Quote>
-  commit(input: CommitInput, ctx: ConnectorContext): Promise<CommitResult>
+  quote?(draft: ResolvedDraft, ctx: ConnectorContext): Promise<Quote>
+  commit?(input: CommitInput, ctx: ConnectorContext): Promise<CommitResult>
   status?(ref: ProviderOrderRef, ctx: ConnectorContext): Promise<ProviderStatus>
   cancel?(ref: ProviderOrderRef, ctx: ConnectorContext): Promise<CancelResult>
 }
 
 export interface CommitInput {
   readonly clientOrderId: string
-  readonly payload: DraftPayload
+  readonly draft: ResolvedDraft
   readonly quote: Quote
   readonly quoteHash: string
   readonly approvedAt: string
 }
 ```
 
+`ResolvedDraft` is built at execution time from stored references and is never written to the session log. It carries raw address and identity values only for the duration of the provider operation; the connector must not retain or log them. A discovery-only (L0) connector leaves `quote` and `commit` undefined.
+
 ### 8.2 SPI rules
 
 1. **No approval logic in connectors.** The core asks the human; a connector only executes an already-approved input.
-2. **No raw PII in the contract.** The core resolves address/passenger references into the provider-specific payload; connector logs redact them.
+2. **No raw PII by default.** The core resolves address/passenger references into `ResolvedDraft` only at execution time; connectors must not retain or log raw values, and the model never sees them.
 3. **Normalise at the boundary.** Prices to minor units, timestamps to ISO 8601 with timezone, statuses to the shared enum, provider errors to the shared taxonomy.
 4. **Be explicit about idempotency.** Each connector declares whether `commit` is idempotent with `clientOrderId`, whether it supports status lookup by that id, and how long a quote is valid.
 5. **Fail with a typed error.** `ConnectorError` codes: `auth_required`, `account_unlinked`, `quote_expired`, `price_changed`, `unavailable`, `rate_limited`, `rejected`, `invalid_request`, `unknown_outcome`. Only `unknown_outcome` triggers reconciliation.
 6. **Bound every call.** Per-operation timeout, abort signal honouring, no unbounded pagination exposed to the model, top-N results.
 7. **No hidden side effects.** Search and quote must be side-effect-free; a hold or reservation is a separate, declared capability.
 8. **Untrusted text is data.** Merchant names, menu descriptions and review snippets are truncated, fenced as data, and never interpreted as instructions.
+9. **Check capabilities before calling.** Optional members are called only when the capability is declared; a missing capability produces a typed refusal, never a runtime error.
 
 ### 8.3 Registry and selection
 
@@ -679,7 +705,7 @@ Evaluated in the core before prepare (feasibility) and again before commit (auth
 6. Merchant and category allow/deny lists.
 7. Quote freshness, hash match and price tolerance (default zero).
 8. Velocity: number of commits per hour/day.
-9. Approval requirement and outcome.
+9. Approval outcome (always required in v1; not configurable).
 10. Rate limits and provider health.
 
 Rules are data, not code: a versioned JSON policy in config, validated on load. A denial returns the violated rule and a user-actionable message. Hard caps are re-checked after approval so an approval cannot override them.
@@ -713,7 +739,7 @@ A future policy may auto-approve small, allowlisted, L2 orders during configured
 
 ### 11.1 Storage domain
 
-Non-session state lives in a single `ctx.storageDomain` domain, routed to the JSON or SQLite backend configured by the host. A domain handle is opened once per plugin lifecycle and closed by its effect disposer.
+Non-session state lives in a single `ctx.storageDomain` domain, routed to the backend the host configures. The shipped `dsh-base` profile uses the JSON backend; SQLite is an opt-in package for deployments that need it. A domain handle is opened once per plugin lifecycle and closed by its effect disposer.
 
 ```ts
 export const dailyLifeDomain = defineDomain({
@@ -735,7 +761,7 @@ export const dailyLifeDomain = defineDomain({
 - Reads are synchronous from validated in-memory state; writes resolve after durability.
 - Schema versions are explicit; migrations are adjacent, tested steps.
 - Raw addresses and identity references are stored only when needed; secrets stay in the credential seam.
-- Cross-process access is out of scope for v1; the SQLite backend is preferred for durable profile use, and concurrent writers must be validated before being supported.
+- Cross-process access is out of scope for v1; concurrent writers must be validated before being supported, and SQLite must be installed and configured explicitly rather than assumed.
 
 ### 11.2 Session events
 
@@ -759,7 +785,7 @@ declare module '@deepseek-ai/dsh-session' {
 - The event carries ids, status and a redacted summary — never full PII.
 - Publishing it makes async updates replayable and lets conversation nodes render a card.
 - The model learns about a change through `agent.inject()` (next request) or `agent.followup()` (when the user needs to act). Both derive from the same durable event.
-- The follow-up message declares the plugin's own merge-extensible `MessageSource` kind (`daily-life`) so consumers can distinguish it from user input.
+- The follow-up message declares the plugin's own merge-extensible `MessageSourceMap` kind (`daily-life`) so consumers can distinguish it from user input.
 - Tool calls and results are already logged; do not duplicate them in the event payload.
 
 ### 11.3 What goes where
@@ -781,7 +807,7 @@ declare module '@deepseek-ai/dsh-session' {
 - `commit` first writes an intent record (`draftId` → `clientOrderId`, quote hash, timestamp), then calls the provider.
 - A retry with the same draft returns the stored result or reconciles status; it never performs a second submit.
 - One in-flight commit per draft, enforced by a compare-and-set transition.
-- If the process dies after the network call but before the result is stored, startup reconciliation queries the provider by `clientOrderId` and resolves to `submitted` or `failed`.
+- If the process dies after the network call but before the result is stored, startup reconciliation queries the provider by `clientOrderId` and resolves to `submitted`, `handed_off` or `failed`.
 - Store writes are serialized per domain; the monitor and commit path coordinate through the order state machine.
 
 ### 11.5 Retention and user control
@@ -818,8 +844,9 @@ Schedules are created with a stable title and a prompt that references the order
 
 - Only for L2 partner providers; enabled per connector and per deployment.
 - Signature verification, replay protection by event id, and a strict allowlist of event types.
-- A verified event updates the order and publishes a session event; it never executes a new purchase.
-- The experimental `ctx.webhookRuntime` can create a Session from a delivery; if used, the rule is trusted code and the endpoint is isolated from the main Web server. v1 can ship without webhooks and rely on polling.
+- A verified event updates the order store, appends the durable order event, and notifies the owning Session. It never executes a new purchase.
+- The experimental `ctx.webhookRuntime` is not an order-state machine: it maps a trusted rule's non-null result to an ordinary new Session request and keeps no delivery or completion state. Any HTTP endpoint is mounted by the adapter itself (for example as a dedicated Web server route). For an existing order conversation, the rule must update the store and notify that Session directly.
+- v1 can ship without webhooks and rely on polling; an L2 partner integration can add them later without changing the model-facing contract.
 
 ### 12.4 Notification discipline
 
@@ -874,12 +901,20 @@ Schedules are created with a stable title and a prompt that references the order
   "type": "module",
   "main": "lib/index.js",
   "files": ["lib", "cordis.patch.yml", "skills", "docs"],
+  "dependencies": {
+    "dsh-daily-life-core": "0.1.0",
+    "dsh-daily-life-connector-kit": "0.1.0",
+    "dsh-daily-life-food": "0.1.0",
+    "dsh-daily-life-ride": "0.1.0",
+    "dsh-daily-life-travel": "0.1.0",
+    "dsh-daily-life-client": "0.1.0"
+  },
   "dsh": { "bundle": { "patch": "./cordis.patch.yml" } },
   "engines": { "dsh": ">=0.2.2-rc.5 <0.3.0" }
 }
 ```
 
-The patch mounts the core and each shipped connector row (enablement stays in config), the optional client package, and the skill root through the filesystem skill provider's `bundledSkillDir` (restating that row's complete config when overriding it). DSH peers shared with the host belong in both `peerDependencies` and `devDependencies`, per DSH's plugin packaging rules.
+The bundle declares its core, connector-kit, adapter and client packages as dependencies, so the patch rows resolve from one install. The patch mounts the core and each shipped connector row (enablement stays in config), the optional client package, and the skill root through the filesystem skill provider's `bundledSkillDir` (restating that row's complete config when overriding it). The client row can be omitted or disabled for a text-only deployment; its absence must not break the host. DSH peers shared with the host belong in both `peerDependencies` and `devDependencies`, per DSH's plugin packaging rules.
 
 ### 14.2 Configuration shape
 
@@ -903,7 +938,6 @@ The patch mounts the core and each shipped connector row (enablement stays in co
       maxSingleOrder: 20000    # minor units: ¥200
       dailyBudget: 50000       # ¥500
       monthlyBudget: 800000    # ¥8,000
-      requireApprovalOver: 0   # 0 = every commit needs approval in v1
       timeWindow: '07:00-23:00'
       addressAllowlist: [home, office]
       allowedCategories: [coffee, lunch, ride, train]
@@ -920,6 +954,7 @@ The patch mounts the core and each shipped connector row (enablement stays in co
 ```
 
 - Anything two deployments may want to change is configuration, not a hardcoded constant.
+- Approval is an invariant in v1, not a threshold: every commit asks, and there is no config key that can disable the gate.
 - Invalid configuration fails plugin load with an actionable error.
 - Secrets are references (`credentialRef: DAILY_LIFE_EXAMPLE_TOKEN`), resolved per operation.
 
