@@ -618,7 +618,7 @@ The core then, in order:
 1. Loads the draft and verifies it is in `quoted` state and unexpired.
 2. Re-quotes with the connector and compares the quote hash and total.
 3. Re-runs policy (caps, allowlists, time window, rate limit).
-4. Calls `ctx.approval.request(...)` with the tool call id and a reason naming the amount and merchant.
+4. Calls `ctx.approval.request(...)` with the tool call id, a localised `displayReason` and an audit `reason`, both naming the validated amount and merchant.
 5. On `allowed-once`, writes the idempotency intent, calls `commit`, records the result, and emits an order event.
 6. On `rejected`, `cancelled` or `unavailable`, marks the draft rejected and returns a clear failure — no side effect.
 
@@ -864,7 +864,7 @@ Schedules are created with a stable title and a prompt that references the order
 | Surface | Contents |
 |---|---|
 | Settings → Daily Life | Account linking, default address, spending limits, enabled domains, privacy/retention |
-| Approval | Built-in approval prompt; the request carries the validated summary and total in its reason |
+| Approval | Built-in approval prompt; the request carries the validated summary and total in its `displayReason`/`reason` |
 | Chat cards | Offer list, draft summary, order/ride/ticket status and timeline, receipt, actionable error |
 | Notifications | In-chat updates; optional host notification for time-sensitive events |
 
