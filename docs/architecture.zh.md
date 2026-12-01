@@ -5,6 +5,8 @@
 **状态：** 评审稿 · **版本：** 0.1 · **日期：** 2026-12-01
 **目标：** DSH `>=0.2.2-rc.5 <0.3.0`（已在 `0.2.2-rc.5` 验证） · **仓库：** [`pettrowyc/dsh-helper`](https://github.com/pettrowyc/dsh-helper)
 
+> 本文是[英文版](architecture.md)的中文翻译；如有歧义，以英文版为准。
+
 ## 目录
 
 1. [摘要](#1-摘要)
