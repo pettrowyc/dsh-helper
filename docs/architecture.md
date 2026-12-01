@@ -311,7 +311,7 @@ A first vertical slice needs only `core`, `connector-kit` (with the fake connect
 
 Every connector declares its tier per capability. The UI and tool results state the mode, and policy can forbid a tier. An L2 connector must still pass the same approval gate; the tier changes *who executes*, not *whether a human confirms*.
 
-**Why handoff first.** Consumer super-apps rarely expose order-placement APIs to individuals; deep links and H5 checkout are broadly available, keep the provider as merchant of record, and avoid storing payment credentials. The cost is a less seamless status loop: after handoff, the plugin may depend on user confirmation or a provider status API. The architecture makes this trade-off explicit rather than hiding it.
+**Why handoff first.** Consumer super-apps rarely expose order-placement APIs to individuals; deep links and H5 checkout, where available, keep the provider as merchant of record, and avoid storing payment credentials. The cost is a less seamless status loop: after handoff, the plugin may depend on user confirmation or a provider status API. The architecture makes this trade-off explicit rather than hiding it.
 
 ### 6.5 Alternatives considered
 
@@ -502,7 +502,7 @@ export interface CommitInput {
 | MCP server (wrapped) | A provider or community ships an MCP server | Read-only discovery may be mounted; adapters wrap the server client library directly; raw money-moving MCP tools are never exposed |
 | Browser automation | Last resort, user-visible session only | Not v1; ToS and reliability risks; would require explicit opt-in and legal review |
 
-**MCP policy.** MCP is a transport for connector logic, not a bypass. An adapter may use an MCP server's client library inside its own implementation, or a deployment may mount a read-only MCP server for discovery, but only the plugin's own `daily_*` tools are registered for money-moving actions. Raw `mcp__<server>__place_order` tools must not be exposed alongside the policy-managed surface.
+**MCP policy.** MCP is an integration path for connector logic, not a bypass. An adapter may use an MCP server's client library inside its own implementation, or a deployment may mount a read-only MCP server for discovery, but only the plugin's own `daily_*` tools are registered for money-moving actions. Raw `mcp__<server>__place_order` tools must not be exposed alongside the policy-managed surface.
 
 ### 8.5 Connector contract tests
 
@@ -1013,7 +1013,7 @@ dsh --profile web --dump-config
 
 - Provider text is untrusted; it is truncated, fenced, and never interpreted as instructions.
 - The model cannot change policy from a tool result; policy lives in the core.
-- URLs returned by providers are allowlisted by scheme/host before the UI renders them; the model never fetches arbitrary provider links.
+- URLs returned by providers are allowlisted by scheme/host before the UI renders them; the plugin never fetches arbitrary provider links, and the model is instructed not to.
 - Tool descriptions and skills state the rule explicitly; an injection corpus is part of the test suite.
 
 ### 16.4 Provider terms and consumer protection
