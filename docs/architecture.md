@@ -255,7 +255,7 @@ The repository is a pnpm workspace. The project name and package names are worki
 
 Dependency rule: `core` → `connector-kit` ← adapters. `core` never imports an adapter; the bundle patch mounts the adapters it ships. Start with one adapter package per domain; split a provider into its own package when its release cadence, credentials or legal review differs. The client package depends only on the host contract, never on `core` internals.
 
-A first vertical slice needs only `core`, `connector-kit` (with the fake connector), `dsh-daily-life` and `client`; real adapters follow.
+A first vertical slice can run against the fake connector with only `core`, `connector-kit`, `dsh-daily-life` and `client`; real adapter packages join the bundle dependencies as they are added.
 
 ### 6.3 Runtime components
 
