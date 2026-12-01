@@ -602,6 +602,7 @@ Why this shape:
 - The approval is bound to a specific draft and quote hash, not to a vague intent.
 - A retried tool call is deduplicated by draft and `clientOrderId`; a second approval is never silently reused.
 - The summary is validated against the draft before it appears in the approval UI, so the human sees what will be charged.
+- The commit call is the confirmation request. Once the draft is ready, the model should call it instead of asking a separate yes/no in chat and then triggering a second prompt.
 
 **Handoff result.** For L1, a successful commit returns:
 
@@ -855,6 +856,7 @@ Schedules are created with a stable title and a prompt that references the order
 - Make the "not yet ordered" state explicit for L1 handoff; never imply payment succeeded.
 - Show quote expiry and offer a one-tap re-prepare when it lapses.
 - Never auto-open a handoff link; the user taps it. If a custom scheme cannot open in the host browser, offer an HTTPS fallback and a QR code for the user's phone.
+- One decision point: the approval prompt is the confirmation. Do not make the user confirm once in chat and again in the prompt; ask only for missing details beforehand.
 - Surface policy denials with the exact rule and a way to change it (settings), not a generic failure.
 - Use the user's timezone and currency; `zh-CN` first, `en` second.
 - Meet keyboard and screen-reader baselines; no color-only status.
