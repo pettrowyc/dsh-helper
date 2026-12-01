@@ -313,6 +313,17 @@ Every connector declares its tier per capability. The UI and tool results state 
 
 **Why handoff first.** Consumer super-apps rarely expose order-placement APIs to individuals; deep links and H5 checkout are broadly available, keep the provider as merchant of record, and avoid storing payment credentials. The cost is a less seamless status loop: after handoff, the plugin may depend on user confirmation or a provider status API. The architecture makes this trade-off explicit rather than hiding it.
 
+### 6.5 Alternatives considered
+
+| Alternative | Why not |
+|---|---|
+| Standalone daily-life app | Duplicates DSH's agent loop, session log, approval UI, credentials and model configuration; users would need a second app and a second place to approve actions. A bundle inherits all of it. |
+| Raw MCP tools only | MCP exposes tools, not policy, quote binding, durable order state or a human approval gate. It is a useful transport inside an adapter, not a safe money-moving surface. |
+| Browser automation for every provider | Fragile against layout changes, hard to audit, and commonly contrary to provider terms. It also weakens the approval story because the agent drives the payment UI directly. Not v1. |
+| One monolithic package | Simpler to start, but forces a release for every provider change and mixes provider-specific legal/API review with core safety logic. The connector split keeps the review boundary honest. |
+| Store orders only in the session log | Replayable, but awkward for querying, retention, reconciliation and the monitor, and it puts more PII into the model-visible log. Durable non-session state plus a small session event is the better split. |
+| Auto-approve small orders | Better UX on paper, but the failure mode is an unintended charge. Deferred until there is a hard-cap design and real usage evidence. |
+
 ---
 
 ## 7. Domain model
