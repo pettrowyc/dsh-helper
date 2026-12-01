@@ -517,6 +517,23 @@ export interface CommitInput {
 - Timeouts, 429s and malformed payloads are classified.
 - No secret or raw PII appears in logs or thrown errors.
 
+### 8.6 Account linking and authorisation
+
+| Mode | Flow | Storage |
+|---|---|---|
+| L1 deep link | No plugin account; the user is already signed in to the provider app. The handoff link may carry a return URL so the app can come back to DSH. | Nothing provider-owned is stored |
+| L2 OAuth | Authorisation code + PKCE in the system browser, callback to a loopback listener, short-lived state nonce. Refresh tokens are rotated. | Tokens in `ctx.credentials`; account metadata in the durable store |
+| L2 API key | Partner-issued key or signed request credential, entered through settings (never chat). | Credential reference only |
+
+Rules:
+
+- Never ask the user to type a provider password, SMS code or card number into the conversation.
+- Link from the settings surface, not from a model tool; the model may explain the next step but cannot silently start an OAuth flow.
+- Request the smallest scope set; record granted scopes and expiry.
+- On `auth_required`, the tool returns a link/next step; other domains and read-only paths keep working.
+- Unlinking revokes the token where the provider supports it and deletes local metadata; it never leaves an orphaned refresh token.
+- Addresses and passenger identities are enrolled deliberately through settings or a verified import, not scraped from chat history. Identity numbers are never displayed back in full.
+
 ---
 
 ## 9. Model-facing interface
