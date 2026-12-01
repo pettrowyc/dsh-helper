@@ -1,3 +1,5 @@
+English | [中文](architecture.zh.md)
+
 # DSH Daily Life — Project Architecture
 
 **Status:** Draft for review · **Version:** 0.1 · **Date:** 2026-12-01
