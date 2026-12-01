@@ -942,7 +942,7 @@ dsh --profile web --dump-config
 ### 14.4 Versioning and compatibility
 
 - SemVer for the bundle, core, connector kit and each adapter.
-- `engines.dsh` pins the supported DSH range; the comparator names the tested prerelease, because a plain `>=0.2.0 <0.3.0` range excludes prereleases under SemVer. CI tests the current release and the next stable minor.
+- `engines.dsh` pins the supported DSH range; the lower bound names the tested release so older `0.2.x` builds are not claimed. DSH evaluates the range with prereleases included, so a future `0.2.x` prerelease still needs an explicit compatibility run. CI tests the current release and the next stable minor.
 - Connector kit has its own `apiVersion`; breaking SPI changes require a major kit version and adapter updates.
 - Storage domains carry explicit versions and forward migrations.
 - Tool schemas are part of the model contract; changes are additive when possible, with deprecation notes.
