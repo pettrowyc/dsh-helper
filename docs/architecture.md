@@ -241,7 +241,7 @@ flowchart TB
 
 ### 6.2 Package layout
 
-The repository is a pnpm workspace. Package names are provisional; the roles and boundaries are the architecture.
+The repository is a pnpm workspace. The project name and package names are working names; the roles and boundaries are the architecture.
 
 | Package | Role | Why separate |
 |---|---|---|
