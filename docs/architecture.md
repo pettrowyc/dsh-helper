@@ -687,8 +687,8 @@ Rules are data, not code: a versioned JSON policy in config, validated on load. 
 ### 10.3 Approval integration
 
 - `daily_commit` runs inside an open turn, so `ctx.approval.request` is valid.
-- Request fields: the agent, `toolName: 'daily_commit'`, the exact `callId`, and a human-readable `reason` containing the validated merchant, items summary and total.
-- `ApprovalRequest` deliberately omits tool arguments, so the validated summary travels in `reason` (and `displayReason` where localisation is needed). The UI must not use model-authored tool arguments as the approval amount.
+- Request fields: the agent, `toolName: 'daily_commit'`, the exact `callId`, a localised `displayReason`, and an audit `reason`, both carrying the validated merchant, items summary and total.
+- `ApprovalRequest` deliberately omits tool arguments, so the validated summary travels in `displayReason` (localised) with an audit copy in `reason`. The UI must not use model-authored tool arguments as the approval amount.
 - Only `allowed-once` proceeds. `rejected`, `cancelled`, `unavailable`, a missing answerer, or a throwing answerer all mean no side effect.
 - Headless profiles have no interactive answerer by default, so commits are refused. This is intentional: unattended ordering is not a v1 feature.
 - If the session policy is `never`, commits are deterministically refused before any answerer runs.
