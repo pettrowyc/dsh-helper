@@ -854,6 +854,7 @@ Schedules are created with a stable title and a prompt that references the order
 - Always show merchant, items, total, ETA and payment mode before approval.
 - Make the "not yet ordered" state explicit for L1 handoff; never imply payment succeeded.
 - Show quote expiry and offer a one-tap re-prepare when it lapses.
+- Never auto-open a handoff link; the user taps it. If a custom scheme cannot open in the host browser, offer an HTTPS fallback and a QR code for the user's phone.
 - Surface policy denials with the exact rule and a way to change it (settings), not a generic failure.
 - Use the user's timezone and currency; `zh-CN` first, `en` second.
 - Meet keyboard and screen-reader baselines; no color-only status.
