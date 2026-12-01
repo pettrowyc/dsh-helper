@@ -370,6 +370,7 @@ stateDiagram-v2
   handed_off --> expired: checkout abandoned / TTL elapsed
   confirmed --> in_progress
   confirmed --> completed: ticket issued / no tracking
+  confirmed --> refund_pending: cancellation/refund
   in_progress --> completed
   in_progress --> refund_pending: cancellation/refund
   refund_pending --> cancelled
