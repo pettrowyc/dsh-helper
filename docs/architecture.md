@@ -1,7 +1,7 @@
 # DSH Daily Life — Project Architecture
 
 **Status:** Draft for review · **Version:** 0.1 · **Date:** 2026-12-01
-**Target:** DSH `>=0.2.0 <0.3.0` (tested on `0.2.2-rc.5`) · **Repository:** [`pettrowyc/dsh-helper`](https://github.com/pettrowyc/dsh-helper)
+**Target:** DSH `>=0.2.2-rc.5 <0.3.0` (tested on `0.2.2-rc.5`) · **Repository:** [`pettrowyc/dsh-helper`](https://github.com/pettrowyc/dsh-helper)
 
 ## Contents
 
@@ -873,7 +873,7 @@ Schedules are created with a stable title and a prompt that references the order
   "main": "lib/index.js",
   "files": ["lib", "cordis.patch.yml", "skills", "docs"],
   "dsh": { "bundle": { "patch": "./cordis.patch.yml" } },
-  "engines": { "dsh": ">=0.2.0 <0.3.0" }
+  "engines": { "dsh": ">=0.2.2-rc.5 <0.3.0" }
 }
 ```
 
@@ -942,7 +942,7 @@ dsh --profile web --dump-config
 ### 14.4 Versioning and compatibility
 
 - SemVer for the bundle, core, connector kit and each adapter.
-- `engines.dsh` pins the supported DSH range; CI tests the current release and the next minor.
+- `engines.dsh` pins the supported DSH range; the comparator names the tested prerelease, because a plain `>=0.2.0 <0.3.0` range excludes prereleases under SemVer. CI tests the current release and the next stable minor.
 - Connector kit has its own `apiVersion`; breaking SPI changes require a major kit version and adapter updates.
 - Storage domains carry explicit versions and forward migrations.
 - Tool schemas are part of the model contract; changes are additive when possible, with deprecation notes.
