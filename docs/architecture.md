@@ -42,7 +42,7 @@ The second choice is **handoff-first integration**. Consumer ordering APIs are c
 |---|---|---|
 | ADR-001 | Ship as a DSH bundle, not a standalone app | Accepted |
 | ADR-002 | Handoff-first connector capability tiers (L0–L3) | Accepted |
-| ADR-003 | Core domain + connector SPI; one package per provider adapter | Accepted |
+| ADR-003 | Core domain + connector SPI; adapters shipped separately from core | Accepted |
 | ADR-004 | Two-phase model tools (`prepare` → `commit`) with core-owned approval | Accepted |
 | ADR-005 | Reference-based PII; secrets only through `ctx.credentials` | Accepted |
 | ADR-006 | Durable order state in `ctx.storageDomain`; model-visible facts as session events | Accepted |
@@ -253,7 +253,7 @@ The repository is a pnpm workspace. The project name and package names are worki
 | `dsh-daily-life-travel` | Travel adapter(s) | Independent release and API review |
 | `dsh-daily-life-client` | Browser client plugin: settings, approval details, order cards | UI can be disabled without breaking the host |
 
-Dependency rule: `core` → `connector-kit` ← adapters. `core` never imports an adapter; the bundle patch mounts the adapters it ships. The client package depends only on the host contract, never on `core` internals.
+Dependency rule: `core` → `connector-kit` ← adapters. `core` never imports an adapter; the bundle patch mounts the adapters it ships. Start with one adapter package per domain; split a provider into its own package when its release cadence, credentials or legal review differs. The client package depends only on the host contract, never on `core` internals.
 
 A first vertical slice needs only `core`, `connector-kit` (with the fake connector), `dsh-daily-life` and `client`; real adapters follow.
 
