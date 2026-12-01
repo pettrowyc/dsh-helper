@@ -873,7 +873,7 @@ Schedules are created with a stable title and a prompt that references the order
 - The browser half is `dsh-daily-life-client`, mounted as a Loader row by its bare package name so DSH attaches its `dsh.client` module; a subpath export never carries a browser half.
 - Settings use the plugin `Config` schema with volatile fields for live updates; secrets use credential references, not form values.
 - Order cards register a `ConversationNodeDefinition` that matches the durable `daily-life/order-changed` event and tool results, with a keyed renderer.
-- The client reads only projections and host RPC; it never talks to providers directly and never sees provider tokens.
+- The host exposes a narrow Remote API for settings, order summaries and handoff links; the client never touches the durable store or a connector directly and never sees provider tokens or raw PII.
 - Out-of-tree client bundles must reproduce DSH's lazy-CJS factory build format; this is a packaging risk to validate early with a hello-world card.
 - Without the client plugin, plain-text tool results remain usable (headless and degraded Web).
 
