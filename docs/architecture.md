@@ -502,7 +502,7 @@ export interface CommitInput {
 ### 8.2 SPI rules
 
 1. **No approval logic in connectors.** The core asks the human; a connector only executes an already-approved input.
-2. **No raw PII by default.** The core resolves address/passenger references into `ResolvedDraft` only at execution time; connectors must not retain or log raw values, and the model never sees them.
+2. **Raw PII is execution-scoped.** The core resolves address/passenger references into `ResolvedDraft` only at execution time; connectors must not retain or log raw values, and the model never sees them.
 3. **Normalise at the boundary.** Prices to minor units, timestamps to ISO 8601 with timezone, statuses to the shared enum, provider errors to the shared taxonomy.
 4. **Be explicit about idempotency.** Each connector declares whether `commit` is idempotent with `clientOrderId`, whether it supports status lookup by that id, and how long a quote is valid.
 5. **Fail with a typed error.** `ConnectorError` codes: `auth_required`, `account_unlinked`, `quote_expired`, `price_changed`, `unavailable`, `rate_limited`, `rejected`, `invalid_request`, `unknown_outcome`. Only `unknown_outcome` triggers reconciliation.
