@@ -53,7 +53,7 @@ The second choice is **handoff-first integration**. Consumer ordering APIs are c
 
 ### Success criteria
 
-- A food order completes in a normal conversation with **one explicit human confirmation**, and no order can be placed without one.
+- A food order completes in a normal conversation with **one explicit human confirmation**, and the plugin never produces an order or handoff without one.
 - Adding a provider is a new connector package plus configuration — no core change.
 - A restart or DSH reload never duplicates a submission or loses a draft/order.
 - Every money-moving action is auditable: draft, quote hash, approval, provider result, receipt.
@@ -574,7 +574,7 @@ Rules:
 | `daily_ride_prepare` | Ride | Local draft + provider quote | No | Freeze route, car type and time |
 | `daily_travel_search` | Travel | None | No | Search trains/flights by route, date and preferences |
 | `daily_travel_prepare` | Travel | Local draft + provider quote | No | Freeze segments, passengers and seat preference |
-| `daily_commit` | All | **Money-moving** | **Yes** | Re-validate quote, ask approval, execute or hand off |
+| `daily_commit` | All | **Financial / handoff** | **Yes** | Re-validate quote, ask approval, execute or hand off |
 | `daily_status` | All | None | No | Read order/ride/ticket status and timeline |
 | `daily_cancel` | All | Provider cancellation | If a fee applies | Cancel or start a refund |
 | `daily_orders` | All | None | No | List active and recent orders |
@@ -1025,7 +1025,7 @@ dsh --profile web --dump-config
 - Zero duplicate charges (hard requirement).
 - ≥ 99% of commits either succeed or report a definitive, reconciled failure (excluding provider outages).
 - p95 quote latency < 3 s on a healthy provider.
-- No order can be placed without an approval record.
+- No handoff link or order submission is produced without an approval record.
 
 ---
 
