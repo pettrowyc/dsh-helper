@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="300" viewBox="0 0 1120 300" role="img">
+<rect x="0" y="0" width="1120" height="300" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<rect x="25" y="90" width="150" height="112" rx="12" fill="#EEF2FF" stroke="#A5B4FC" stroke-width="1.5"/>
+<text x="100.0" y="128" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, Hiragino Sans GB, system-ui, sans-serif" font-size="15" font-weight="600" fill="#312E81" text-anchor="middle">说出需求</text>
+<text x="100.0" y="156" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, Hiragino Sans GB, system-ui, sans-serif" font-size="12" font-weight="400" fill="#475569" text-anchor="middle">「大杯冰美式，</text>
+<text x="100.0" y="178" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, Hiragino Sans GB, system-ui, sans-serif" font-size="12" font-weight="400" fill="#475569" text-anchor="middle">送到公司」</text>
+<line x1="179" y1="146.0" x2="196" y2="146.0" stroke="#94A3B8" stroke-width="1.6" stroke-linecap="round"/><polygon points="205,146.0 196,141.0 196,151.0" fill="#94A3B8"/>
+<rect x="209" y="90" width="150" height="112" rx="12" fill="#EEF2FF" stroke="#A5B4FC" stroke-width="1.5"/>
+<text x="284.0" y="128" font-family="SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace" font-size="15" font-weight="600" fill="#312E81" text-anchor="middle">*_prepare</text>
+<text x="284.0" y="156" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, Hiragino Sans GB, system-ui, sans-serif" font-size="12" font-weight="400" fill="#475569" text-anchor="middle">搜选项 · 比价</text>
+<text x="284.0" y="178" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, Hiragino Sans GB, system-ui, sans-serif" font-size="12" font-weight="400" fill="#475569" text-anchor="middle">生成草稿</text>
+<line x1="363" y1="146.0" x2="380" y2="146.0" stroke="#94A3B8" stroke-width="1.6" stroke-linecap="round"/><polygon points="389,146.0 380,141.0 380,151.0" fill="#94A3B8"/>
+<rect x="393" y="90" width="150" height="112" rx="12" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.5"/>
+<text x="468.0" y="128" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, Hiragino Sans GB, system-ui, sans-serif" font-size="15" font-weight="600" fill="#92400E" text-anchor="middle">你确认</text>
+<text x="468.0" y="156" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, Hiragino Sans GB, system-ui, sans-serif" font-size="12" font-weight="400" fill="#475569" text-anchor="middle">改主意就</text>
+<text x="468.0" y="178" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, Hiragino Sans GB, system-ui, sans-serif" font-size="12" font-weight="400" fill="#475569" text-anchor="middle">重新准备</text>
+<line x1="547" y1="146.0" x2="564" y2="146.0" stroke="#94A3B8" stroke-width="1.6" stroke-linecap="round"/><polygon points="573,146.0 564,141.0 564,151.0" fill="#94A3B8"/>
+<rect x="577" y="90" width="150" height="112" rx="12" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.5"/>
+<text x="652.0" y="128" font-family="SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace" font-size="15" font-weight="600" fill="#92400E" text-anchor="middle">daily_commit</text>
+<text x="652.0" y="156" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, Hiragino Sans GB, system-ui, sans-serif" font-size="12" font-weight="400" fill="#475569" text-anchor="middle">重校报价</text>
+<text x="652.0" y="178" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, Hiragino Sans GB, system-ui, sans-serif" font-size="12" font-weight="400" fill="#475569" text-anchor="middle">请你审批</text>
+<line x1="731" y1="146.0" x2="748" y2="146.0" stroke="#94A3B8" stroke-width="1.6" stroke-linecap="round"/><polygon points="757,146.0 748,141.0 748,151.0" fill="#94A3B8"/>
+<rect x="761" y="90" width="150" height="112" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.5"/>
+<text x="836.0" y="128" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, Hiragino Sans GB, system-ui, sans-serif" font-size="15" font-weight="600" fill="#065F46" text-anchor="middle">服务商结算页</text>
+<text x="836.0" y="156" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, Hiragino Sans GB, system-ui, sans-serif" font-size="12" font-weight="400" fill="#475569" text-anchor="middle">打开 H5 收银台</text>
+<text x="836.0" y="178" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, Hiragino Sans GB, system-ui, sans-serif" font-size="12" font-weight="400" fill="#475569" text-anchor="middle">你亲自付款</text>
+<line x1="915" y1="146.0" x2="932" y2="146.0" stroke="#94A3B8" stroke-width="1.6" stroke-linecap="round"/><polygon points="941,146.0 932,141.0 932,151.0" fill="#94A3B8"/>
+<rect x="945" y="90" width="150" height="112" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.5"/>
+<text x="1020.0" y="128" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, Hiragino Sans GB, system-ui, sans-serif" font-size="15" font-weight="600" fill="#065F46" text-anchor="middle">订单卡片</text>
+<text x="1020.0" y="156" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, Hiragino Sans GB, system-ui, sans-serif" font-size="12" font-weight="400" fill="#475569" text-anchor="middle">状态更新</text>
+<text x="1020.0" y="178" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, Hiragino Sans GB, system-ui, sans-serif" font-size="12" font-weight="400" fill="#475569" text-anchor="middle">送达提醒</text>
+<text x="560.0" y="248" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, Hiragino Sans GB, system-ui, sans-serif" font-size="13" font-weight="400" fill="#64748B" text-anchor="middle">全程一次人工确认 · 草稿、报价、审批与结果全程留痕</text>
+</svg>

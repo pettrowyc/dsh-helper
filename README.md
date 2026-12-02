@@ -8,15 +8,7 @@
 
 ## 一图看懂：一次下单的旅程
 
-```mermaid
-flowchart LR
-    A["你说：<br/>「来杯大杯冰美式，送到公司」"] --> B["*_prepare<br/>搜选项 · 比价 · 生成草稿"]
-    B --> C{"改主意？"}
-    C -- "是" --> B
-    C -- "确认" --> D["daily_commit<br/>重校报价 · 请你审批"]
-    D --> E["打开服务商结算页<br/>你亲自付款"]
-    E --> F["订单卡片<br/>送达提醒"]
-```
+![一次下单的旅程](docs/assets/order-journey.zh.svg)
 
 ## 它是怎么工作的
 
@@ -37,23 +29,7 @@ flowchart LR
 
 依赖规则只有一条：`core` → `connector-kit` ← 适配器。`core` 从不碰适配器。
 
-```mermaid
-flowchart TB
-    T["DSH 宿主<br/>模型 + 工具注册"]
-    CORE["core<br/>工具 · 策略 · 状态机"]
-    KIT["connector-kit<br/>SPI · 假连接器 · 契约测试"]
-    FOOD["food 适配器"]
-    RIDE["ride 适配器"]
-    TRAVEL["travel 适配器"]
-    CLIENT["client<br/>设置 · 审批详情 · 订单卡片"]
-
-    T --> CORE
-    CORE --> KIT
-    KIT --> FOOD
-    KIT --> RIDE
-    KIT --> TRAVEL
-    CLIENT -. "浏览器端" .-> T
-```
+![包结构](docs/assets/structure.zh.svg)
 
 ## 现在走到哪一步了
 

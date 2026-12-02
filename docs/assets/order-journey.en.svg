@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="300" viewBox="0 0 1120 300" role="img">
+<rect x="0" y="0" width="1120" height="300" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<rect x="25" y="90" width="150" height="112" rx="12" fill="#EEF2FF" stroke="#A5B4FC" stroke-width="1.5"/>
+<text x="100.0" y="128" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, Hiragino Sans GB, system-ui, sans-serif" font-size="14" font-weight="600" fill="#312E81" text-anchor="middle">Ask</text>
+<text x="100.0" y="156" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, Hiragino Sans GB, system-ui, sans-serif" font-size="12" font-weight="400" fill="#475569" text-anchor="middle">large iced americano</text>
+<text x="100.0" y="178" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, Hiragino Sans GB, system-ui, sans-serif" font-size="12" font-weight="400" fill="#475569" text-anchor="middle">to the office</text>
+<line x1="179" y1="146.0" x2="196" y2="146.0" stroke="#94A3B8" stroke-width="1.6" stroke-linecap="round"/><polygon points="205,146.0 196,141.0 196,151.0" fill="#94A3B8"/>
+<rect x="209" y="90" width="150" height="112" rx="12" fill="#EEF2FF" stroke="#A5B4FC" stroke-width="1.5"/>
+<text x="284.0" y="128" font-family="SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace" font-size="14" font-weight="600" fill="#312E81" text-anchor="middle">*_prepare</text>
+<text x="284.0" y="156" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, Hiragino Sans GB, system-ui, sans-serif" font-size="12" font-weight="400" fill="#475569" text-anchor="middle">search · compare</text>
+<text x="284.0" y="178" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, Hiragino Sans GB, system-ui, sans-serif" font-size="12" font-weight="400" fill="#475569" text-anchor="middle">draft the order</text>
+<line x1="363" y1="146.0" x2="380" y2="146.0" stroke="#94A3B8" stroke-width="1.6" stroke-linecap="round"/><polygon points="389,146.0 380,141.0 380,151.0" fill="#94A3B8"/>
+<rect x="393" y="90" width="150" height="112" rx="12" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.5"/>
+<text x="468.0" y="128" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, Hiragino Sans GB, system-ui, sans-serif" font-size="14" font-weight="600" fill="#92400E" text-anchor="middle">Confirm</text>
+<text x="468.0" y="156" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, Hiragino Sans GB, system-ui, sans-serif" font-size="12" font-weight="400" fill="#475569" text-anchor="middle">changed your mind?</text>
+<text x="468.0" y="178" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, Hiragino Sans GB, system-ui, sans-serif" font-size="12" font-weight="400" fill="#475569" text-anchor="middle">prepare again</text>
+<line x1="547" y1="146.0" x2="564" y2="146.0" stroke="#94A3B8" stroke-width="1.6" stroke-linecap="round"/><polygon points="573,146.0 564,141.0 564,151.0" fill="#94A3B8"/>
+<rect x="577" y="90" width="150" height="112" rx="12" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.5"/>
+<text x="652.0" y="128" font-family="SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace" font-size="14" font-weight="600" fill="#92400E" text-anchor="middle">daily_commit</text>
+<text x="652.0" y="156" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, Hiragino Sans GB, system-ui, sans-serif" font-size="12" font-weight="400" fill="#475569" text-anchor="middle">re-validate quote</text>
+<text x="652.0" y="178" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, Hiragino Sans GB, system-ui, sans-serif" font-size="12" font-weight="400" fill="#475569" text-anchor="middle">ask for approval</text>
+<line x1="731" y1="146.0" x2="748" y2="146.0" stroke="#94A3B8" stroke-width="1.6" stroke-linecap="round"/><polygon points="757,146.0 748,141.0 748,151.0" fill="#94A3B8"/>
+<rect x="761" y="90" width="150" height="112" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.5"/>
+<text x="836.0" y="128" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, Hiragino Sans GB, system-ui, sans-serif" font-size="14" font-weight="600" fill="#065F46" text-anchor="middle">Provider checkout</text>
+<text x="836.0" y="156" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, Hiragino Sans GB, system-ui, sans-serif" font-size="12" font-weight="400" fill="#475569" text-anchor="middle">open the H5 checkout</text>
+<text x="836.0" y="178" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, Hiragino Sans GB, system-ui, sans-serif" font-size="12" font-weight="400" fill="#475569" text-anchor="middle">you pay</text>
+<line x1="915" y1="146.0" x2="932" y2="146.0" stroke="#94A3B8" stroke-width="1.6" stroke-linecap="round"/><polygon points="941,146.0 932,141.0 932,151.0" fill="#94A3B8"/>
+<rect x="945" y="90" width="150" height="112" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.5"/>
+<text x="1020.0" y="128" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, Hiragino Sans GB, system-ui, sans-serif" font-size="14" font-weight="600" fill="#065F46" text-anchor="middle">Order card</text>
+<text x="1020.0" y="156" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, Hiragino Sans GB, system-ui, sans-serif" font-size="12" font-weight="400" fill="#475569" text-anchor="middle">status updates</text>
+<text x="1020.0" y="178" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, Hiragino Sans GB, system-ui, sans-serif" font-size="12" font-weight="400" fill="#475569" text-anchor="middle">delivery reminder</text>
+<text x="560.0" y="248" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, Hiragino Sans GB, system-ui, sans-serif" font-size="13" font-weight="400" fill="#64748B" text-anchor="middle">one human approval · draft, quote, approval and result are all auditable</text>
+</svg>
