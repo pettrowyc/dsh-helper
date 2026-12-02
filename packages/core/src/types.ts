@@ -250,6 +250,11 @@ export interface DailyFailure {
   readonly ok: false
   readonly code: DailyErrorCode
   readonly message: string
+  /** Present when the failure concerns an existing draft or order. */
+  readonly draftId?: DraftId
+  readonly orderId?: OrderId
+  /** Present when one provider caused the failure. */
+  readonly providerId?: string
   /** Redacted, JSON-safe context for UI and logs. */
   readonly details?: Readonly<Record<string, string | number | boolean | null>>
 }
