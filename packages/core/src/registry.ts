@@ -36,7 +36,8 @@ export interface ConnectorRegistry {
   /**
    * Ordered candidates for one search or prepare. An explicit `providerId`
    * narrows the list to that provider; otherwise the registry applies user
-   * preference, tier, price, ETA, and health ordering.
+   * preference, tier, and health ordering. Quote-derived price and ETA
+   * ordering belongs to the service, which owns the quotes.
    */
   candidates(domain: Domain, providerId?: string): readonly Connector[]
 

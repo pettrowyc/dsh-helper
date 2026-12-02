@@ -378,6 +378,7 @@ export interface OrdersRequest {
   readonly domain?: Domain
   readonly activeOnly?: boolean
   readonly limit?: number
+  readonly signal?: AbortSignal
 }
 
 /** One row in the order list. */
@@ -421,6 +422,7 @@ export interface PassengerList {
 /** Input to `accountStatus`. */
 export interface AccountRequest {
   readonly domain?: Domain
+  readonly signal?: AbortSignal
 }
 
 /** Result of `accountStatus`. */
