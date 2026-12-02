@@ -1,49 +1,51 @@
+中文 | [English](README.en.md)
+
 # dsh-helper
 
-**DSH Daily Life** — a [DSH](https://github.com/deepseek-ai/deepseek-harness) bundle that lets you complete everyday transactions in conversation: ordering food, hailing a ride, and booking a ticket.
+**DSH Daily Life** —— 一个 [DSH](https://github.com/deepseek-ai/deepseek-harness) 插件包（bundle），让你在对话中完成日常事务：点外卖、叫车、订车票。
 
-The model gets a small set of audited tools; the plugin owns quote validation, policy, approvals, durable order state, and provider integration.
+模型只拿到一小组经过审计的工具；报价校验、策略、审批、持久化的订单状态和服务商对接都由插件负责。
 
-## How it works
+## 工作方式
 
-Two design choices shape everything:
+两个设计选择决定了一切：
 
-- **Prepare, confirm, then execute.** A `*_prepare` tool turns an intent into an exact, priced draft. A single `daily_commit` tool re-validates the quote, asks for your approval through DSH's approval seam, and only then talks to the provider. An ambiguous model turn can never become an unintended purchase.
-- **Handoff-first.** Consumer ordering APIs are commonly closed, so v1 targets *deep-link handoff* (L1): the plugin prepares the exact order and opens the provider's own checkout, where you pay. The plugin never stores card data and never executes unattended payments. Where a partner API is available, the same connector interface can execute the order directly (L2) without changing the model-facing contract.
+- **先准备，再确认，后执行。** `*_prepare` 工具把意图变成一份精确的、带价格的草稿。唯一的 `daily_commit` 工具会重新校验报价，通过 DSH 的审批接口向你请求确认，之后才与服务商交互。一次含糊的模型回合不可能变成一笔意外消费。
+- **交接优先。** 面向消费者的下单 API 通常不对外开放，所以 v1 采用*深链交接*（L1）：插件准备好精确的订单，打开服务商自己的结算页面，由你完成支付。插件从不存储卡信息，也从不执行无人值守的支付。如果存在合作方 API，同一套连接器接口可以直接执行订单（L2），而无需改变面向模型的契约。
 
-## What's in the repo
+## 仓库内容
 
-| Package | Role |
+| 包 | 职责 |
 |---|---|
-| `dsh-daily-life` | The installable bundle: patch rows, skills, docs, install manifest |
-| `dsh-daily-life-core` | Domain logic independent of providers (tools, policy, state machines) |
-| `dsh-daily-life-connector-kit` | Connector SPI, shared types, fake connector, contract test suite |
-| `dsh-daily-life-food` / `-ride` / `-travel` | Provider adapters, one per domain |
-| `dsh-daily-life-client` | Browser client plugin: settings, approval details, order cards |
+| `dsh-daily-life` | 可安装的插件包：patch 行、skills、文档、安装清单 |
+| `dsh-daily-life-core` | 与服务商无关的领域逻辑（工具、策略、状态机） |
+| `dsh-daily-life-connector-kit` | 连接器 SPI、共享类型、假连接器、契约测试套件 |
+| `dsh-daily-life-food` / `-ride` / `-travel` | 各领域一个服务商适配器 |
+| `dsh-daily-life-client` | 浏览器客户端插件：设置、审批详情、订单卡片 |
 
-Dependency rule: `core` → `connector-kit` ← adapters. `core` never imports an adapter.
+依赖规则：`core` → `connector-kit` ← 适配器。`core` 从不导入适配器。
 
-## Status
+## 状态
 
-This repository currently holds the **architecture baseline** (M0). Implementation starts with the food vertical slice (M1).
+本仓库目前处于**架构基线**（M0）阶段。实现从外卖纵向切片（M1）开始。
 
-- [Architecture (English)](docs/architecture.md) — source of truth
+- [架构说明（英文）](docs/architecture.md) —— 权威版本
 - [架构说明（中文）](docs/architecture.zh.md)
 
-## Roadmap
+## 路线图
 
-| Milestone | Scope |
+| 里程碑 | 范围 |
 |---|---|
-| M0 — Architecture | This document, decision log, repository skeleton |
-| M1 — Food vertical slice | Prepare and hand off a food order with one approval |
-| M2 — Ride | Book or hand off a ride and track it |
-| M3 — Travel | Prepare and hand off a train ticket |
-| M4 — Assisted ordering | L2 partner connector(s), reconciliation |
-| M5 — Hardening / beta | i18n, packaging, security review |
+| M0 — 架构 | 本文档、决策日志、仓库骨架 |
+| M1 — 外卖纵向切片 | 一次审批内完成外卖订单的准备与交接 |
+| M2 — 打车 | 预订或交接行程并跟踪 |
+| M3 — 出行 | 准备并交接火车票 |
+| M4 — 辅助下单 | L2 合作方连接器、对账 |
+| M5 — 加固 / 测试版 | 国际化、打包、安全评审 |
 
-The critical path is **provider access**, not code.
+关键路径是**服务商接入**，而不是写代码。
 
-## Requirements
+## 环境要求
 
-- DSH `>=0.2.2-rc.5 <0.3.0` (tested on `0.2.2-rc.5`)
+- DSH `>=0.2.2-rc.5 <0.3.0`（已在 `0.2.2-rc.5` 上测试）
 - pnpm workspace
