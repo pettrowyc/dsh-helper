@@ -1,0 +1,19 @@
+{
+  "name": "dsh-helper",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "DSH Daily Life bundle workspace",
+  "packageManager": "pnpm@11.7.0",
+  "engines": {
+    "node": ">=20",
+    "dsh": ">=0.2.2-rc.5 <0.3.0"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "check": "pnpm typecheck"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.3"
+  }
+}

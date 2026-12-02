@@ -33,10 +33,14 @@ Dependency rule: `core` → `connector-kit` ← adapters. `core` never imports a
 
 ## Status
 
-This repository currently holds the **architecture baseline** (M0). Implementation starts with the food vertical slice (M1).
+This repository currently holds the **architecture baseline** (M0); the v1 headers are in place. Implementation starts with the food vertical slice (M1).
 
 - [Architecture (English)](docs/architecture.md) — source of truth
 - [架构说明（中文）](docs/architecture.zh.md)
+- [v1 header contracts (English)](docs/headers.md)
+- [v1 header contracts (Chinese)](docs/headers.zh.md)
+
+The headers declare contracts only, with no implementation: `packages/core` fixes `DailyLifeService`, domain records, policy, and the connector registry; `packages/connector-kit` fixes the connector SPI and shared value types.
 
 ## Roadmap
 
@@ -55,3 +59,8 @@ The critical path is **provider access**, not code.
 
 - DSH `>=0.2.2-rc.5 <0.3.0` (tested on `0.2.2-rc.5`)
 - pnpm workspace
+
+```sh
+pnpm install
+pnpm typecheck   # headers only; there is no runnable plugin yet
+```
