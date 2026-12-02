@@ -1121,16 +1121,18 @@ The fake is the default in tests and local development, so no real money or cred
 
 ## 18. Roadmap
 
-| Milestone | Scope | Exit criteria | Depends on |
-|---|---|---|---|
-| **M0 — Architecture** | This document, decision log, repository skeleton | Document reviewed and accepted by the project owner | — |
-| **M1 — Food vertical slice** | Fake connector, food search/prepare, `daily_commit`, approval, L1 handoff, order card, settings, policy, tests | A user can prepare and hand off a food order with one approval; restart safe; no duplicate | One provider's deep-link spec; UI packaging spike |
-| **M2 — Ride** | Ride quote/prepare, L1 or L2 adapter, monitor, reminders, driver/ETA card | A ride can be booked/handed off and tracked; reminders fire | Provider access; geocoding |
-| **M3 — Travel** | Train search/prepare, passenger refs, seat preference, itinerary attachment | A train ticket can be prepared and handed off; PII policy verified | Provider access; identity-reference storage |
-| **M4 — Assisted ordering** | L2 partner connector(s), status/webhook, reconciliation, multi-provider routing | One L2 order end-to-end in sandbox; webhook replay safe | Commercial API/partner agreement |
-| **M5 — Hardening/beta** | i18n, packaging, docs, security review, retention/export, performance | Beta checklist; no open high-severity security findings | M1–M4 |
+The full plan — work items, weekly breakdown, exit-criteria checklists, decision gates and risks — is in [Roadmap](roadmap.md). This table is the summary; the roadmap document is the authority on schedule and completion evidence.
 
-The critical path is **provider access**, not code. M1's L1 path can ship with deep links; M4 is blocked until a partner API is available.
+| Milestone | Target window | Scope | Exit criteria | Depends on |
+|---|---|---|---|---|
+| **M0 — Architecture** | 2026-11-30 → 2026-12-11 | This document, decision log, repository skeleton | Document reviewed and accepted by the project owner | — |
+| **M1 — Food vertical slice** | 2026-12-14 → 2027-02-05 | Fake connector, food search/prepare, `daily_commit`, approval, L1 handoff, order card, settings, policy, tests | A user can prepare and hand off a food order with one approval; restart safe; no duplicate | One provider's deep-link spec; UI packaging spike |
+| **M2 — Ride** | 2027-02-22 → 2027-03-26 | Ride quote/prepare, L1 or L2 adapter, monitor, reminders, driver/ETA card | A ride can be booked/handed off and tracked; reminders fire | Provider access; geocoding |
+| **M3 — Travel** | 2027-03-29 → 2027-05-07 | Train search/prepare, passenger refs, seat preference, itinerary attachment | A train ticket can be prepared and handed off; PII policy verified | Provider access; identity-reference storage |
+| **M4 — Assisted ordering** | 2027-05-10 → 2027-07-02 | L2 partner connector(s), status/webhook, reconciliation, multi-provider routing | One L2 order end-to-end in sandbox; webhook replay safe | Commercial API/partner agreement |
+| **M5 — Hardening/beta** | 2027-07-05 → 2027-08-20 | i18n, packaging, docs, security review, retention/export, performance | Beta checklist; no open high-severity security findings | M1–M4 |
+
+The critical path is **provider access**, not code. M1's L1 path can ship with deep links; M4 is blocked until a partner API is available. Beta is targeted for **2027-08-20**, contingent on L1 being acceptable for launch and on provider access; the roadmap document lists the gates that can move these dates.
 
 ---
 

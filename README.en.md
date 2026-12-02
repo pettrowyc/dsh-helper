@@ -40,6 +40,8 @@ This repository currently holds the **architecture baseline** (M0). Implementati
 
 ## Roadmap
 
+The full plan (schedule, work items, exit criteria, decision gates) is in the [roadmap](docs/roadmap.md) · [中文](docs/roadmap.zh.md); beta targets **2027-08-20**.
+
 | Milestone | Scope |
 |---|---|
 | M0 — Architecture | This document, decision log, repository skeleton |
