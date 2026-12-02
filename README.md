@@ -33,10 +33,14 @@
 
 ## 现在走到哪一步了
 
-仓库目前停在**架构基线**（M0）：先把边界和决策想清楚，再动手写代码。实现从外卖这条纵向切片（M1）开始。
+仓库目前停在**架构基线**（M0）：边界和决策已经定下，v1 的头文件也已落位。实现从外卖这条纵向切片（M1）开始。
 
 - [架构说明（英文）](docs/architecture.md) —— 权威版本
 - [架构说明（中文）](docs/architecture.zh.md)
+- [v1 头文件说明（英文）](docs/headers.md)
+- [v1 头文件说明（中文）](docs/headers.zh.md)
+
+头文件只声明契约，不含实现：`packages/core` 固定 `DailyLifeService`、领域记录、策略与连接器注册表；`packages/connector-kit` 固定连接器 SPI 和共享值类型。
 
 ## 路线图
 
@@ -55,3 +59,8 @@
 
 - DSH `>=0.2.2-rc.5 <0.3.0`（已在 `0.2.2-rc.5` 上测试）
 - pnpm workspace
+
+```sh
+pnpm install
+pnpm typecheck   # 当前只检查头文件；还没有可运行的插件
+```
