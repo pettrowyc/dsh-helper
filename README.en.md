@@ -6,6 +6,18 @@ English | [中文](README.md)
 
 The model gets a small set of audited tools; the plugin owns quote validation, policy, approvals, durable order state, and provider integration.
 
+## At a glance: one order's journey
+
+```mermaid
+flowchart LR
+    A["You: <br/>「A large iced americano to the office」"] --> B["*_prepare<br/>search · compare · draft"]
+    B --> C{"Changed your mind?"}
+    C -- "yes" --> B
+    C -- "confirm" --> D["daily_commit<br/>re-validate · approval"]
+    D --> E["Open the provider checkout<br/>you pay"]
+    E --> F["Order card<br/>delivery reminder"]
+```
+
 ## How it works
 
 Two design choices shape everything:
@@ -24,6 +36,24 @@ Two design choices shape everything:
 | `dsh-daily-life-client` | Browser client plugin: settings, approval details, order cards |
 
 Dependency rule: `core` → `connector-kit` ← adapters. `core` never imports an adapter.
+
+```mermaid
+flowchart TB
+    T["DSH host<br/>model + tool registry"]
+    CORE["core<br/>tools · policy · state machines"]
+    KIT["connector-kit<br/>SPI · fake connector · contract tests"]
+    FOOD["food adapter"]
+    RIDE["ride adapter"]
+    TRAVEL["travel adapter"]
+    CLIENT["client<br/>settings · approval details · order cards"]
+
+    T --> CORE
+    CORE --> KIT
+    KIT --> FOOD
+    KIT --> RIDE
+    KIT --> TRAVEL
+    CLIENT -. "browser side" .-> T
+```
 
 ## Status
 
