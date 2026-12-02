@@ -64,8 +64,8 @@ export abstract class DailyLifeService extends Service {
   /** Host services that must be present before this service initializes. */
   static inject: string[] = ['storageDomain', 'credentials', 'approval', 'schedule']
 
-  protected constructor(ctx: Context, name = 'dailyLife') {
-    super(ctx, name)
+  protected constructor(ctx: Context) {
+    super(ctx, 'dailyLife')
   }
 
   /** The validated deployment configuration this instance serves. */
