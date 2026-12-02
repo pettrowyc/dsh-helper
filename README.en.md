@@ -8,15 +8,7 @@ The model gets a small set of audited tools; the plugin owns quote validation, p
 
 ## At a glance: one order's journey
 
-```mermaid
-flowchart LR
-    A["You: <br/>「A large iced americano to the office」"] --> B["*_prepare<br/>search · compare · draft"]
-    B --> C{"Changed your mind?"}
-    C -- "yes" --> B
-    C -- "confirm" --> D["daily_commit<br/>re-validate · approval"]
-    D --> E["Open the provider checkout<br/>you pay"]
-    E --> F["Order card<br/>delivery reminder"]
-```
+![One order's journey](docs/assets/order-journey.en.svg)
 
 ## How it works
 
@@ -37,23 +29,7 @@ Two design choices shape everything:
 
 Dependency rule: `core` → `connector-kit` ← adapters. `core` never imports an adapter.
 
-```mermaid
-flowchart TB
-    T["DSH host<br/>model + tool registry"]
-    CORE["core<br/>tools · policy · state machines"]
-    KIT["connector-kit<br/>SPI · fake connector · contract tests"]
-    FOOD["food adapter"]
-    RIDE["ride adapter"]
-    TRAVEL["travel adapter"]
-    CLIENT["client<br/>settings · approval details · order cards"]
-
-    T --> CORE
-    CORE --> KIT
-    KIT --> FOOD
-    KIT --> RIDE
-    KIT --> TRAVEL
-    CLIENT -. "browser side" .-> T
-```
+![Package structure](docs/assets/structure.en.svg)
 
 ## Status
 
